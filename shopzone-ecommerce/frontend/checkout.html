@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | ShopZone</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-top" style="justify-content:space-between;">
+      <a href="index.html" class="nav-logo">shop<span>zone</span><small>.in</small></a>
+      <div style="font-size:1.1rem;font-weight:600;">Secure Checkout</div>
+      <a href="cart.html" class="nav-item">
+        <span class="line-1">Back to</span>
+        <span class="line-2">Cart</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container" id="checkoutContainer">
+    <div id="checkoutAlert"></div>
+    <form id="checkoutForm" class="two-col">
+      <section class="panel">
+        <h1>1. Shipping Address</h1>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="shipName">Full Name</label>
+            <input type="text" id="shipName" required placeholder="e.g. Aarav Sharma" />
+          </div>
+          <div class="form-group">
+            <label for="shipPhone">Mobile Number</label>
+            <input type="tel" id="shipPhone" required placeholder="10-digit mobile number" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="shipAddress">House No., Street, Area</label>
+          <textarea id="shipAddress" rows="2" required placeholder="Plot / Flat, Street Name, Landmark"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="shipCity">City / State</label>
+            <input type="text" id="shipCity" required placeholder="e.g. Greater Noida, UP" />
+          </div>
+          <div class="form-group">
+            <label for="shipPincode">PIN Code</label>
+            <input type="text" id="shipPincode" required maxlength="6" placeholder="201310" />
+          </div>
+        </div>
+
+        <h2 style="margin-top:20px;">2. Payment Method</h2>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="COD" checked />
+            <div>
+              <strong>Cash on Delivery (COD)</strong>
+              <div class="section-meta">Pay with cash or UPI when your order arrives.</div>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="UPI" />
+            <div>
+              <strong>UPI (Demo)</strong>
+              <div class="section-meta">Google Pay, PhonePe, Paytm instant confirmation.</div>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="Card" />
+            <div>
+              <strong>Credit / Debit Card (Demo)</strong>
+              <div class="section-meta">Simulated card checkout for internship demo.</div>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Order Summary</h2>
+        <div id="checkoutItems" style="border-bottom:1px solid #e7e7e7;padding-bottom:10px;margin-bottom:12px;"></div>
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="coSubtotal">₹0</span>
+        </div>
+        <div class="summary-row" id="coDiscountRow" style="display:none;color:var(--success);">
+          <span>Promo Discount:</span>
+          <span id="coDiscount">-₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery:</span>
+          <span id="coShipping">FREE</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Order Total:</span>
+          <span id="coTotal">₹0</span>
+        </div>
+        <button type="submit" id="placeOrderBtn" class="btn btn-primary btn-block" style="margin-top:16px;">
+          Place Your Order
+        </button>
+      </aside>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">&copy; 2026 ShopZone.in &mdash; Full-Stack E-Commerce Internship Project</div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

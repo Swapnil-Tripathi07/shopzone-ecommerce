@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In &amp; Register | ShopZone</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="auth-wrapper">
+      <a href="index.html" style="text-decoration:none;">
+        <div class="auth-brand">shop<span>zone</span>.in</div>
+      </a>
+
+      <div class="panel">
+        <div class="auth-tabs">
+          <button type="button" id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+          <button type="button" id="tabRegister" class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
+        </div>
+
+        <div id="authAlert"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required placeholder="Enter your password" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          <p class="section-meta" style="margin-top:14px;text-align:center;">
+            New to ShopZone? <a href="javascript:void(0)" onclick="switchAuthTab('register')">Create your account</a>
+          </p>
+        </form>
+
+        <form id="registerForm" style="display:none;">
+          <div class="form-group">
+            <label for="regName">Your Name</label>
+            <input type="text" id="regName" required placeholder="First and last name" />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="regPhone">Mobile Number (Optional)</label>
+            <input type="tel" id="regPhone" placeholder="10-digit mobile number" />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="At least 6 characters" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create ShopZone Account</button>
+          <p class="section-meta" style="margin-top:14px;text-align:center;">
+            Already have an account? <a href="javascript:void(0)" onclick="switchAuthTab('login')">Sign in</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

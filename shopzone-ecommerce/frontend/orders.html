@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Orders | ShopZone</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-top">
+      <a href="index.html" class="nav-logo">shop<span>zone</span><small>.in</small></a>
+      <form class="nav-search" id="navSearchForm">
+        <select id="navSearchCategory" aria-label="Category">
+          <option value="All">All</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Home & Kitchen">Home &amp; Kitchen</option>
+          <option value="Books">Books</option>
+          <option value="Beauty">Beauty</option>
+          <option value="Sports">Sports</option>
+        </select>
+        <input type="text" id="navSearchInput" placeholder="Search ShopZone..." />
+        <button type="submit" aria-label="Search">&#128269;</button>
+      </form>
+      <div class="nav-actions">
+        <a href="auth.html" id="navAccountLink" class="nav-item">
+          <span class="line-1">Hello, sign in</span>
+          <span class="line-2">Account &amp; Lists</span>
+        </a>
+        <a href="orders.html" class="nav-item">
+          <span class="line-1">Returns</span>
+          <span class="line-2">&amp; Orders</span>
+        </a>
+        <a href="cart.html" class="nav-item nav-cart">
+          <span class="cart-icon-wrap">&#128722;<span class="cart-badge" id="cartBadge">0</span></span>
+          <span class="line-2">Cart</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 style="margin-bottom:18px;">Your Orders</h1>
+    <div id="ordersContainer">
+      <div class="empty-state"><p>Loading your orders...</p></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">&copy; 2026 ShopZone.in &mdash; Full-Stack E-Commerce Internship Project</div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

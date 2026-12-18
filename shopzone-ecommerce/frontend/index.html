@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopZone — Online Shopping Site for Electronics, Fashion, Books &amp; More</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-top">
+      <a href="index.html" class="nav-logo">shop<span>zone</span><small>.in</small></a>
+
+      <div class="nav-location">
+        <span class="line-1">Deliver to</span>
+        <span class="line-2">&#128205; Greater Noida</span>
+      </div>
+
+      <form class="nav-search" id="navSearchForm">
+        <select id="navSearchCategory" aria-label="Category">
+          <option value="All">All</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Home & Kitchen">Home &amp; Kitchen</option>
+          <option value="Books">Books</option>
+          <option value="Beauty">Beauty</option>
+          <option value="Sports">Sports</option>
+        </select>
+        <input type="text" id="navSearchInput" placeholder="Search ShopZone for headphones, shoes, books..." />
+        <button type="submit" aria-label="Search">&#128269;</button>
+      </form>
+
+      <div class="nav-actions">
+        <a href="auth.html" id="navAccountLink" class="nav-item">
+          <span class="line-1">Hello, sign in</span>
+          <span class="line-2">Account &amp; Lists</span>
+        </a>
+        <a href="orders.html" class="nav-item">
+          <span class="line-1">Returns</span>
+          <span class="line-2">&amp; Orders</span>
+        </a>
+        <a href="cart.html" class="nav-item nav-cart">
+          <span class="cart-icon-wrap">
+            &#128722;
+            <span class="cart-badge" id="cartBadge">0</span>
+          </span>
+          <span class="line-2">Cart</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="nav-sub">
+      <div class="nav-sub-inner">
+        <button class="nav-sub-link active" data-category="All">All</button>
+        <button class="nav-sub-link" data-category="Electronics">Electronics</button>
+        <button class="nav-sub-link" data-category="Fashion">Fashion</button>
+        <button class="nav-sub-link" data-category="Home & Kitchen">Home &amp; Kitchen</button>
+        <button class="nav-sub-link" data-category="Books">Books</button>
+        <button class="nav-sub-link" data-category="Beauty">Beauty</button>
+        <button class="nav-sub-link" data-category="Sports">Sports</button>
+        <span class="nav-sub-promo">Use code SAVE10 for 10% OFF</span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero-wrap">
+    <div class="hero-banner">
+      <div class="hero-content">
+        <span class="hero-tag">Grand Festive Deals</span>
+        <h1>Upgrade Your Everyday Tech, Style &amp; Home</h1>
+        <p>Discover curated top-rated products with fast doorstep delivery, easy returns, and exclusive savings up to 50% off.</p>
+        <a href="#productsSection" class="hero-btn">Shop Trending Deals</a>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-mini-card">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Headphones" />
+        </div>
+        <div class="hero-mini-card">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Sneakers" />
+        </div>
+        <div class="hero-mini-card">
+          <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80" alt="Smartwatch" />
+        </div>
+        <div class="hero-mini-card">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80" alt="Coffee Maker" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo-grid">
+    <div class="promo-card">
+      <h3>Top Deals in Electronics</h3>
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80" alt="Electronics" />
+      <a href="javascript:void(0)" onclick="setCategoryFilter('Electronics')">Explore Electronics &rsaquo;</a>
+    </div>
+    <div class="promo-card">
+      <h3>Refresh Your Wardrobe</h3>
+      <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="Fashion" />
+      <a href="javascript:void(0)" onclick="setCategoryFilter('Fashion')">Shop Fashion &rsaquo;</a>
+    </div>
+    <div class="promo-card">
+      <h3>Cozy Home &amp; Kitchen</h3>
+      <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80" alt="Home and Kitchen" />
+      <a href="javascript:void(0)" onclick="setCategoryFilter('Home & Kitchen')">See Home Picks &rsaquo;</a>
+    </div>
+    <div class="promo-card">
+      <h3>Bestselling Books &amp; Reads</h3>
+      <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80" alt="Books" />
+      <a href="javascript:void(0)" onclick="setCategoryFilter('Books')">Browse Books &rsaquo;</a>
+    </div>
+  </section>
+
+  <main class="container" id="productsSection">
+    <div class="section-bar">
+      <div>
+        <h2 id="sectionTitle">Featured Products</h2>
+        <div class="section-meta" id="resultsCount">Loading catalog...</div>
+      </div>
+      <div class="sort-controls">
+        <label for="sortSelect" class="section-meta">Sort by:</label>
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating">Avg. Customer Review</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</div>
+    <div class="footer-grid">
+      <div>
+        <h4>Get to Know Us</h4>
+        <ul>
+          <li><a href="index.html">About ShopZone</a></li>
+          <li><a href="index.html">Careers</a></li>
+          <li><a href="index.html">Press Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Make Money with Us</h4>
+        <ul>
+          <li><a href="index.html">Sell on ShopZone</a></li>
+          <li><a href="index.html">Become an Affiliate</a></li>
+          <li><a href="index.html">Advertise Your Products</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ShopZone Payment</h4>
+        <ul>
+          <li><a href="cart.html">Cash on Delivery</a></li>
+          <li><a href="cart.html">UPI &amp; Wallets</a></li>
+          <li><a href="cart.html">Credit / Debit Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Let Us Help You</h4>
+        <ul>
+          <li><a href="orders.html">Your Orders</a></li>
+          <li><a href="cart.html">Shopping Cart</a></li>
+          <li><a href="auth.html">Your Account</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 ShopZone.in &mdash; Full-Stack E-Commerce Internship Project</div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
